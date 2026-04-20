@@ -25,8 +25,15 @@ function slugify(value, fallback) {
 }
 
 export default function App() {
+  const [qrMode, setQrMode] = useState('simple');
   const [broadcastName, setBroadcastName] = useState('');
   const [broadcastId, setBroadcastId] = useState('');
+  const [broadcastCode, setBroadcastCode] = useState('');
+  const [advertiserAddress, setAdvertiserAddress] = useState('');
+  const [advertiserAddressType, setAdvertiserAddressType] = useState('0');
+  const [advertisingSid, setAdvertisingSid] = useState('');
+  const [paInterval, setPaInterval] = useState('');
+  const [numSubgroups, setNumSubgroups] = useState('');
   const [email, setEmail] = useState('');
   const [previewMode, setPreviewMode] = useState('custom');
   const [exportFormat, setExportFormat] = useState('pdf');
@@ -35,6 +42,10 @@ export default function App() {
   const [touched, setTouched] = useState({
     broadcastName: false,
     broadcastId: false,
+    advertiserAddress: false,
+    advertisingSid: false,
+    paInterval: false,
+    numSubgroups: false,
     email: false,
   });
 
@@ -46,13 +57,35 @@ export default function App() {
   const statusId = useId();
 
   const validation = getValidationState({
+    qrMode,
     broadcastName,
     broadcastId,
+    advertiserAddress,
+    advertisingSid,
+    paInterval,
+    numSubgroups,
     email,
   });
-  const qrPayload = getQrPayload({ broadcastName, broadcastId });
+  const qrPayload = getQrPayload({
+    qrMode,
+    broadcastName,
+    broadcastId,
+    broadcastCode,
+    advertiserAddress,
+    advertiserAddressType,
+    advertisingSid,
+    paInterval,
+    numSubgroups,
+  });
+  const qrPlaceholderText = qrMode === 'advanced'
+    ? 'QR appears when the broadcast name, Broadcast ID, advertiser address, and Advertising SID are set.'
+    : 'QR appears when the broadcast name and a valid Broadcast ID are set.';
 
   const fieldProps = {
+    qrMode: {
+      value: qrMode,
+      onChange: setQrMode,
+    },
     broadcastName: {
       value: broadcastName,
       onChange: setBroadcastName,
@@ -63,6 +96,35 @@ export default function App() {
       value: broadcastId,
       onChange: setBroadcastId,
       onBlur: () => setTouched((current) => ({ ...current, broadcastId: true })),
+    },
+    broadcastCode: {
+      value: broadcastCode,
+      onChange: setBroadcastCode,
+      onBlur: () => {},
+    },
+    advertiserAddress: {
+      value: advertiserAddress,
+      onChange: setAdvertiserAddress,
+      onBlur: () => setTouched((current) => ({ ...current, advertiserAddress: true })),
+    },
+    advertiserAddressType: {
+      value: advertiserAddressType,
+      onChange: setAdvertiserAddressType,
+    },
+    advertisingSid: {
+      value: advertisingSid,
+      onChange: setAdvertisingSid,
+      onBlur: () => setTouched((current) => ({ ...current, advertisingSid: true })),
+    },
+    paInterval: {
+      value: paInterval,
+      onChange: setPaInterval,
+      onBlur: () => setTouched((current) => ({ ...current, paInterval: true })),
+    },
+    numSubgroups: {
+      value: numSubgroups,
+      onChange: setNumSubgroups,
+      onBlur: () => setTouched((current) => ({ ...current, numSubgroups: true })),
     },
     email: {
       value: email,
@@ -152,7 +214,7 @@ export default function App() {
           <h1>Contacta Signage Generator</h1>
         </div>
         <p className="topbar-copy">
-          Create signage for your Auracast™ Contacta systems.
+          Create signage for your Auracast™ hearing assistance systems.
         </p>
       </header>
 
@@ -182,6 +244,7 @@ export default function App() {
               broadcastName={broadcastName}
               broadcastId={broadcastId}
               qrPayload={qrPayload}
+              qrPlaceholderText={qrPlaceholderText}
             />
           }
           standardPreview={
@@ -202,6 +265,7 @@ export default function App() {
           broadcastName={broadcastName}
           broadcastId={broadcastId}
           qrPayload={qrPayload}
+          qrPlaceholderText={qrPlaceholderText}
         />
         <SignageCanvas
           ref={standardSignRef}
@@ -212,8 +276,9 @@ export default function App() {
         <QrCodeFigure
           ref={hiddenQrRef}
           payload={qrPayload}
-          title="Standalone Auracast QR"
-          description="Standalone QR asset used for downloads and email delivery."
+          title="Standalone hearing assistance QR"
+          description="Standalone hearing assistance QR asset used for downloads and email delivery."
+          placeholderText={qrPlaceholderText}
           standalone
         />
       </div>

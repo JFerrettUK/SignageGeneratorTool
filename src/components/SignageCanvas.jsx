@@ -33,7 +33,7 @@ function Step({ number, children }) {
 }
 
 const SignageCanvas = forwardRef(function SignageCanvas(
-  { mode, broadcastName, broadcastId, qrPayload, headingId },
+  { mode, broadcastName, broadcastId, qrPayload, headingId, qrPlaceholderText },
   ref,
 ) {
   const trimmedName = broadcastName.trim();
@@ -87,7 +87,7 @@ const SignageCanvas = forwardRef(function SignageCanvas(
                     />
                   ) : (
                     <div className="reference-qr-placeholder" data-testid="qr-placeholder">
-                      QR appears when the broadcast name and broadcast ID are set.
+                      {qrPlaceholderText || 'QR appears when the broadcast name and a valid Auracast™ Broadcast ID are set.'}
                     </div>
                   )}
                 </div>

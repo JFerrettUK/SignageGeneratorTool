@@ -2,7 +2,7 @@ import { forwardRef } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
 
 const QrCodeFigure = forwardRef(function QrCodeFigure(
-  { payload, title, description, standalone = false },
+  { payload, title, description, placeholderText, standalone = false },
   ref,
 ) {
   const isReady = Boolean(payload);
@@ -26,7 +26,7 @@ const QrCodeFigure = forwardRef(function QrCodeFigure(
           />
         ) : (
           <div className="qr-placeholder" data-testid="qr-placeholder">
-            QR appears when both the broadcast name and broadcast ID are set.
+            {placeholderText || 'QR appears when the broadcast name and a valid Auracast™ Broadcast ID are set.'}
           </div>
         )}
       </div>

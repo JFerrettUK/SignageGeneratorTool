@@ -45,13 +45,13 @@ describe('Contacta Signage Generator', () => {
       screen.getByLabelText('Broadcast Name'),
       'Main Hall Hearing Support',
     );
-    await user.type(screen.getByLabelText('Broadcast ID'), 'AUR-2048');
+    await user.type(screen.getByLabelText('Broadcast ID'), 'DE51E9');
 
     expect(
       screen.getAllByText(/Broadcast Name:\s*Main Hall Hearing Support/i)[0],
     ).toBeInTheDocument();
     expect(
-      screen.getAllByText(/Broadcast ID:\s*AUR-2048/i)[0],
+      screen.getAllByText(/Broadcast ID:\s*DE51E9/i)[0],
     ).toBeInTheDocument();
     expect(screen.getAllByTestId('qr-code')[0]).toBeInTheDocument();
   });
@@ -77,7 +77,7 @@ describe('Contacta Signage Generator', () => {
     const broadcastIdInput = screen.getByLabelText('Broadcast ID');
 
     await user.type(broadcastNameInput, 'Reception Desk');
-    await user.type(broadcastIdInput, 'RX-77');
+    await user.type(broadcastIdInput, 'DE51E9');
     expect(screen.getAllByTestId('qr-code')[0]).toBeInTheDocument();
 
     await user.clear(broadcastIdInput);
@@ -118,12 +118,29 @@ describe('Contacta Signage Generator', () => {
     expect(qrButton).toBeDisabled();
 
     await user.type(screen.getByLabelText('Broadcast Name'), 'Gallery Tour');
-    await user.type(screen.getByLabelText('Broadcast ID'), 'GT-301');
+    await user.type(screen.getByLabelText('Broadcast ID'), 'DE51E9');
 
     expect(qrButton).toBeEnabled();
     await user.click(qrButton);
 
     expect(exporters.triggerDownload).toHaveBeenCalledTimes(1);
+  });
+
+  test('requires Janos-style transmitter fields in advanced BAU mode before enabling QR export', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('radio', { name: 'Advanced setup' }));
+
+    const qrButton = screen.getByRole('button', { name: 'Download QR Code' });
+    expect(qrButton).toBeDisabled();
+
+    await user.type(screen.getByLabelText('Broadcast Name'), 'Gallery Tour');
+    await user.type(screen.getByLabelText('Broadcast ID'), 'DE51E9');
+    await user.type(screen.getByLabelText('Advertiser Address'), 'AA-BB-CC-00-11-22');
+    await user.type(screen.getByLabelText('Advertising SID'), '1');
+
+    expect(qrButton).toBeEnabled();
   });
 
   test('sends the placeholder email payload after generating signage assets', async () => {
@@ -135,7 +152,7 @@ describe('Contacta Signage Generator', () => {
     render(<App />);
 
     await user.type(screen.getByLabelText('Broadcast Name'), 'Cinema 4');
-    await user.type(screen.getByLabelText('Broadcast ID'), 'C4-202');
+    await user.type(screen.getByLabelText('Broadcast ID'), 'DE51E9');
     await user.type(screen.getByLabelText('Delivery Email'), 'ops@example.com');
     await user.click(screen.getByRole('button', { name: 'Send' }));
 
@@ -143,7 +160,7 @@ describe('Contacta Signage Generator', () => {
       expect(sendSpy).toHaveBeenCalledWith({
         email: 'ops@example.com',
         broadcastName: 'Cinema 4',
-        broadcastId: 'C4-202',
+        broadcastId: 'DE51E9',
         signageAsset: 'data:image/jpeg;base64,signage',
         qrAsset: 'data:image/png;base64,qr',
       });
@@ -163,7 +180,7 @@ describe('Contacta Signage Generator', () => {
     render(<App />);
 
     await user.type(screen.getByLabelText('Broadcast Name'), 'Studio A');
-    await user.type(screen.getByLabelText('Broadcast ID'), 'STA-900');
+    await user.type(screen.getByLabelText('Broadcast ID'), 'DE51E9');
     await user.type(screen.getByLabelText('Delivery Email'), 'ops@example.com');
     await user.click(screen.getByRole('button', { name: 'Send' }));
 
