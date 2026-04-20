@@ -61,14 +61,13 @@ export default function ControlPanel({
   return (
     <section className="panel panel-controls" aria-labelledby="controls-title">
       <div className="panel-header">
-        <p className="eyebrow">Generator</p>
-        <h2 id="controls-title">Create simple Auracast signage for visitors</h2>
+        <h2 id="controls-title">Create Auracast™ signage</h2>
       </div>
 
       <div className="copy-stack">
         <div className="notice">
-          <strong>Important:</strong> Set the broadcast name before generating or
-          printing the QR code. If the broadcast name changes later, the QR code
+          <strong>Important:</strong> Broadcast name needs to be set before generating or
+          printing the QR code to ensure it functions correctly. If the broadcast name changes later the QR code
           needs to be regenerated.
         </div>
       </div>
@@ -109,7 +108,7 @@ export default function ControlPanel({
       <div className="export-format-card">
         <p className="section-label">Signage export format</p>
         <div className="segmented-control" role="radiogroup" aria-label="Signage export format">
-          {['jpg', 'pdf'].map((option) => (
+          {['pdf', 'jpg'].map((option) => (
             <button
               key={option}
               type="button"
@@ -123,8 +122,8 @@ export default function ControlPanel({
           ))}
         </div>
         <p className="support-copy">
-          JPG is useful for quick sharing. PDF is the better option for printing
-          signage at A4 size.
+          The PDF is a vector option for printing
+          signage at full size, allowing professional-quality prints for your venues. JPG is good for quickly sharing files within your team.
         </p>
       </div>
 

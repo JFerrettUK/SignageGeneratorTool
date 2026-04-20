@@ -85,7 +85,7 @@ describe('Contacta Signage Generator', () => {
     expect(screen.getAllByTestId('qr-placeholder')[0]).toBeInTheDocument();
   });
 
-  test('exports custom signage as JPG by default', async () => {
+  test('exports custom signage as PDF by default', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -93,20 +93,20 @@ describe('Contacta Signage Generator', () => {
     await user.click(screen.getByRole('button', { name: 'Download Custom Signage' }));
 
     await waitFor(() => {
-      expect(exporters.exportNodeAsJpg).toHaveBeenCalledTimes(1);
+      expect(exporters.exportNodeAsPdf).toHaveBeenCalledTimes(1);
     });
-    expect(exporters.exportNodeAsPdf).not.toHaveBeenCalled();
+    expect(exporters.exportNodeAsJpg).not.toHaveBeenCalled();
   });
 
-  test('exports standard signage as PDF when the format is switched', async () => {
+  test('exports standard signage as JPG when the format is switched', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('radio', { name: 'PDF' }));
+    await user.click(screen.getByRole('radio', { name: 'JPG' }));
     await user.click(screen.getByRole('button', { name: 'Download Standard Signage' }));
 
     await waitFor(() => {
-      expect(exporters.exportNodeAsPdf).toHaveBeenCalledTimes(1);
+      expect(exporters.exportNodeAsJpg).toHaveBeenCalledTimes(1);
     });
   });
 

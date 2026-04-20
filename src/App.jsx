@@ -29,7 +29,7 @@ export default function App() {
   const [broadcastId, setBroadcastId] = useState('');
   const [email, setEmail] = useState('');
   const [previewMode, setPreviewMode] = useState('custom');
-  const [exportFormat, setExportFormat] = useState('jpg');
+  const [exportFormat, setExportFormat] = useState('pdf');
   const [sendState, setSendState] = useState('idle');
   const [sendMessage, setSendMessage] = useState('');
   const [touched, setTouched] = useState({
@@ -149,12 +149,10 @@ export default function App() {
 
       <header className="topbar">
         <div>
-          <p className="eyebrow">Contacta</p>
           <h1>Contacta Signage Generator</h1>
         </div>
         <p className="topbar-copy">
-          Create clean, print-ready Auracast signage that looks like a normal
-          public information sign and stays easy to read.
+          Create signage for your Auracast™ Contacta systems.
         </p>
       </header>
 
