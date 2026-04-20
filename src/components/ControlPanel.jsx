@@ -1,6 +1,7 @@
 function Field({
   id,
   label,
+  helperText,
   placeholder,
   type = 'text',
   value,
@@ -8,12 +9,20 @@ function Field({
   onBlur,
   error,
 }) {
-  const describedBy = error ? `${id}-error` : undefined;
+  const helpId = helperText ? `${id}-help` : undefined;
+  const errorId = error ? `${id}-error` : undefined;
+  const describedBy = [helpId, errorId].filter(Boolean).join(' ') || undefined;
 
   return (
     <label className="field" htmlFor={id}>
       <span className="field-label">{label}</span>
+      {helperText ? (
+        <span className="field-help" id={helpId}>
+          {helperText}
+        </span>
+      ) : null}
       <input
+        aria-label={label}
         id={id}
         className={`field-input ${error ? 'field-input-error' : ''}`}
         type={type}
@@ -76,6 +85,7 @@ export default function ControlPanel({
         <Field
           id="broadcastName"
           label="Broadcast Name"
+          helperText="You will see this name when connecting on your device."
           placeholder="Main auditorium hearing support"
           value={fieldProps.broadcastName.value}
           onChange={fieldProps.broadcastName.onChange}
@@ -86,22 +96,12 @@ export default function ControlPanel({
         <Field
           id="broadcastId"
           label="Broadcast ID"
+          helperText="You may see this reference when connecting to the Auracast™ broadcast."
           placeholder="AUR-2048"
           value={fieldProps.broadcastId.value}
           onChange={fieldProps.broadcastId.onChange}
           onBlur={fieldProps.broadcastId.onBlur}
           error={touched.broadcastId ? validation.errors.broadcastId : ''}
-        />
-
-        <Field
-          id="email"
-          label="Delivery Email"
-          type="email"
-          placeholder="facilities@contacta.co.uk"
-          value={fieldProps.email.value}
-          onChange={fieldProps.email.onChange}
-          onBlur={fieldProps.email.onBlur}
-          error={touched.email ? validation.errors.email : ''}
         />
       </form>
 
@@ -146,6 +146,22 @@ export default function ControlPanel({
         <ActionButton onClick={onDownloadStandard} disabled={false} tone="secondary">
           Download Standard Signage
         </ActionButton>
+
+      </div>
+
+      <div className="delivery-card">
+        <p className="section-label">Email signage pack</p>
+        <Field
+          id="email"
+          label="Delivery Email"
+          helperText="Send the custom signage pack to a colleague or venue contact."
+          type="email"
+          placeholder="facilities@contacta.co.uk"
+          value={fieldProps.email.value}
+          onChange={fieldProps.email.onChange}
+          onBlur={fieldProps.email.onBlur}
+          error={touched.email ? validation.errors.email : ''}
+        />
 
         <ActionButton onClick={onSend} disabled={!validation.canSend || sendState === 'loading'}>
           {sendState === 'loading' ? 'Sending...' : 'Send'}

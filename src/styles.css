@@ -204,6 +204,13 @@ button {
 .field-label {
   color: #173a59;
   font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.field-help {
+  color: var(--text-soft);
+  font-size: 0.86rem;
+  line-height: 1.4;
 }
 
 .field-input {
@@ -285,6 +292,16 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+.delivery-card {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.35rem;
+  padding: 18px;
+  border: 1px solid rgba(0, 114, 206, 0.12);
+  border-radius: 20px;
+  background: #f8fbff;
 }
 
 .action-button {
@@ -394,8 +411,9 @@ button {
 }
 
 .reference-name-line {
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: 1.06rem;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .reference-board {
@@ -593,13 +611,7 @@ button {
   }
 
   .reference-board-custom {
-    grid-template-columns: 1fr;
     min-height: 0;
-  }
-
-  .reference-custom-visuals {
-    grid-template-columns: 1fr;
-    gap: 0.8rem;
   }
 
   .reference-hearing-symbol-custom {
@@ -628,6 +640,16 @@ button {
 
   .segmented-control {
     flex-wrap: wrap;
+  }
+
+  .reference-custom-qr-position {
+    position: static;
+    justify-self: center;
+    margin-bottom: 0.8rem;
+  }
+
+  .reference-custom-main-symbol {
+    padding-top: 0.25rem;
   }
 }
 
