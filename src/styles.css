@@ -276,6 +276,10 @@ button {
   color: #4c6985;
 }
 
+.export-format-card .support-copy + .section-label {
+  margin-top: 1.25rem;
+}
+
 .segmented-control {
   display: inline-flex;
   gap: 0.5rem;
