@@ -106,7 +106,7 @@ const SignageCanvas = forwardRef(function SignageCanvas(
                   y={95}
                   width={151}
                   height={142}
-                  renderWidth={332}
+                  renderWidth={380}
                 />
               </div>
 
