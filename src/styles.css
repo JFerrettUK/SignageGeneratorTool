@@ -399,7 +399,8 @@ button {
 }
 
 .signage-canvas {
-  width: min(100%, 760px);
+  width: 100%;
+  aspect-ratio: 210 / 297;
   padding: 18px;
   background: #ffffff;
   color: #12304d;
@@ -407,9 +408,45 @@ button {
   box-shadow: var(--sheet-shadow);
 }
 
+.signage-surface-preview.signage-print-a5 {
+  max-width: 430px;
+}
+
+.signage-surface-preview.signage-print-a4 {
+  max-width: 610px;
+}
+
+.signage-surface-preview.signage-print-a3 {
+  max-width: 760px;
+}
+
+.signage-surface-export.signage-print-a5 {
+  width: 700px;
+  max-width: none;
+}
+
+.signage-surface-export.signage-print-a4 {
+  width: 900px;
+  max-width: none;
+}
+
+.signage-surface-export.signage-print-a3 {
+  width: 1080px;
+  max-width: none;
+}
+
 .reference-page {
   display: grid;
   gap: 0.7rem;
+  height: 100%;
+}
+
+.signage-custom .reference-page {
+  grid-template-rows: auto 1fr auto auto;
+}
+
+.signage-standard .reference-page {
+  grid-template-rows: 1fr auto auto;
 }
 
 .reference-meta {
@@ -438,10 +475,16 @@ button {
   line-height: 1.2;
 }
 
+.reference-name-line-prominent {
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  line-height: 1.08;
+}
+
 .reference-board {
   background: #0072ce;
   padding: 0.85rem 0.9rem 0.65rem;
-  min-height: 32rem;
+  min-height: 0;
+  height: 100%;
   display: grid;
   gap: 0.7rem;
 }
@@ -459,7 +502,8 @@ button {
   display: grid;
   grid-template-rows: 1fr auto;
   justify-items: center;
-  min-height: 27.1rem;
+  min-height: 0;
+  height: 100%;
   padding-top: 0.35rem;
 }
 
@@ -482,14 +526,16 @@ button {
   display: grid;
   grid-template-rows: 1fr auto;
   justify-items: center;
-  min-height: 27.1rem;
+  min-height: 0;
+  height: 100%;
   padding-top: 0.35rem;
 }
 
 .reference-custom-qr-position {
   position: absolute;
-  top: 1.75rem;
-  right: 0.1rem;
+  top: 4rem;
+  left: 0.3rem;
+  z-index: 2;
 }
 
 .reference-custom-main-symbol {
@@ -497,7 +543,7 @@ button {
   min-height: 100%;
   display: grid;
   place-items: center;
-  padding-top: 1.1rem;
+  padding-top: 0.35rem;
 }
 
 .reference-hearing-symbol-custom {
@@ -507,23 +553,27 @@ button {
 .reference-qr-card {
   display: grid;
   place-items: center;
-  width: 9rem;
-  min-height: 9rem;
+  width: 6.5rem;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
   background: #ffffff;
-  padding: 0.55rem;
+  padding: 0.45rem;
   align-self: start;
+  overflow: hidden;
 }
 
 .reference-qr-card canvas {
-  max-width: 100%;
-  height: auto;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1;
 }
 
 .reference-qr-placeholder {
   color: #496680;
   text-align: center;
-  font-size: 0.82rem;
-  line-height: 1.35;
+  font-size: clamp(0.58rem, 1.4vw, 0.72rem);
+  line-height: 1.25;
 }
 
 .reference-steps {
@@ -583,7 +633,7 @@ button {
   position: fixed;
   left: -10000px;
   top: 0;
-  width: 820px;
+  width: 1160px;
   display: grid;
   gap: 18px;
   pointer-events: none;
@@ -621,6 +671,12 @@ button {
 
   .signage-canvas {
     padding: 12px;
+  }
+
+  .signage-surface-preview.signage-print-a5,
+  .signage-surface-preview.signage-print-a4,
+  .signage-surface-preview.signage-print-a3 {
+    max-width: 100%;
   }
 
   .topbar h1 {
@@ -669,9 +725,8 @@ button {
   }
 
   .reference-custom-qr-position {
-    position: static;
-    justify-self: center;
-    margin-bottom: 0.8rem;
+    top: 3.6rem;
+    left: 0.2rem;
   }
 
   .reference-custom-main-symbol {

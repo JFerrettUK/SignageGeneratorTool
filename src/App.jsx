@@ -6,11 +6,9 @@ import SignageCanvas from './components/SignageCanvas';
 import {
   exportNodeAsJpg,
   exportNodeAsPdf,
-  nodeToAssetDataUrl,
   qrCanvasToDataUrl,
   triggerDownload,
 } from './lib/exporters';
-import { sendSignageEmail } from './lib/email';
 import { getQrPayload } from './lib/qr';
 import { getValidationState } from './lib/validation';
 
@@ -25,67 +23,32 @@ function slugify(value, fallback) {
 }
 
 export default function App() {
-  const [qrMode, setQrMode] = useState('simple');
   const [broadcastName, setBroadcastName] = useState('');
   const [broadcastId, setBroadcastId] = useState('');
-  const [broadcastCode, setBroadcastCode] = useState('');
-  const [advertiserAddress, setAdvertiserAddress] = useState('');
-  const [advertiserAddressType, setAdvertiserAddressType] = useState('0');
-  const [advertisingSid, setAdvertisingSid] = useState('');
-  const [paInterval, setPaInterval] = useState('');
-  const [numSubgroups, setNumSubgroups] = useState('');
-  const [email, setEmail] = useState('');
   const [previewMode, setPreviewMode] = useState('custom');
   const [exportFormat, setExportFormat] = useState('pdf');
-  const [sendState, setSendState] = useState('idle');
-  const [sendMessage, setSendMessage] = useState('');
   const [touched, setTouched] = useState({
     broadcastName: false,
     broadcastId: false,
-    advertiserAddress: false,
-    advertisingSid: false,
-    paInterval: false,
-    numSubgroups: false,
-    email: false,
   });
 
   const customSignRef = useRef(null);
   const standardSignRef = useRef(null);
   const hiddenQrRef = useRef(null);
   const customHeadingId = useId();
-  const standardHeadingId = useId();
-  const statusId = useId();
 
   const validation = getValidationState({
-    qrMode,
     broadcastName,
     broadcastId,
-    advertiserAddress,
-    advertisingSid,
-    paInterval,
-    numSubgroups,
-    email,
   });
+  const printSize = 'a4';
   const qrPayload = getQrPayload({
-    qrMode,
     broadcastName,
     broadcastId,
-    broadcastCode,
-    advertiserAddress,
-    advertiserAddressType,
-    advertisingSid,
-    paInterval,
-    numSubgroups,
   });
-  const qrPlaceholderText = qrMode === 'advanced'
-    ? 'QR appears when the broadcast name, Broadcast ID, advertiser address, and Advertising SID are set.'
-    : 'QR appears when the broadcast name and a valid Broadcast ID are set.';
+  const qrPlaceholderText = 'QR appears once name and ID are valid.';
 
   const fieldProps = {
-    qrMode: {
-      value: qrMode,
-      onChange: setQrMode,
-    },
     broadcastName: {
       value: broadcastName,
       onChange: setBroadcastName,
@@ -96,40 +59,6 @@ export default function App() {
       value: broadcastId,
       onChange: setBroadcastId,
       onBlur: () => setTouched((current) => ({ ...current, broadcastId: true })),
-    },
-    broadcastCode: {
-      value: broadcastCode,
-      onChange: setBroadcastCode,
-      onBlur: () => {},
-    },
-    advertiserAddress: {
-      value: advertiserAddress,
-      onChange: setAdvertiserAddress,
-      onBlur: () => setTouched((current) => ({ ...current, advertiserAddress: true })),
-    },
-    advertiserAddressType: {
-      value: advertiserAddressType,
-      onChange: setAdvertiserAddressType,
-    },
-    advertisingSid: {
-      value: advertisingSid,
-      onChange: setAdvertisingSid,
-      onBlur: () => setTouched((current) => ({ ...current, advertisingSid: true })),
-    },
-    paInterval: {
-      value: paInterval,
-      onChange: setPaInterval,
-      onBlur: () => setTouched((current) => ({ ...current, paInterval: true })),
-    },
-    numSubgroups: {
-      value: numSubgroups,
-      onChange: setNumSubgroups,
-      onBlur: () => setTouched((current) => ({ ...current, numSubgroups: true })),
-    },
-    email: {
-      value: email,
-      onChange: setEmail,
-      onBlur: () => setTouched((current) => ({ ...current, email: true })),
     },
   };
 
@@ -145,11 +74,11 @@ export default function App() {
       ? `contacta-custom-signage-${slugify(
           broadcastName,
           'broadcast',
-        )}.${exportFormat}`
-      : `contacta-standard-signage.${exportFormat}`;
+        )}-${printSize}.${exportFormat}`
+      : `contacta-standard-signage-${printSize}.${exportFormat}`;
 
     if (exportFormat === 'pdf') {
-      await exportNodeAsPdf(targetRef.current, filename);
+      await exportNodeAsPdf(targetRef.current, filename, printSize);
       return;
     }
 
@@ -168,40 +97,6 @@ export default function App() {
       dataUrl,
       `contacta-auracast-qr-${slugify(broadcastId, 'broadcast-id')}.png`,
     );
-  }
-
-  async function handleSend() {
-    const qrCanvas = hiddenQrRef.current?.querySelector('canvas');
-
-    if (!validation.canSend || !customSignRef.current || !qrCanvas) {
-      return;
-    }
-
-    setSendState('loading');
-    setSendMessage('');
-
-    try {
-      const signageAsset = await nodeToAssetDataUrl(customSignRef.current);
-      const qrAsset = qrCanvasToDataUrl(qrCanvas);
-
-      await sendSignageEmail({
-        email: email.trim(),
-        broadcastName: broadcastName.trim(),
-        broadcastId: broadcastId.trim(),
-        signageAsset,
-        qrAsset,
-      });
-
-      setSendState('success');
-      setSendMessage(`Signage pack queued for ${email.trim()}.`);
-    } catch (error) {
-      setSendState('error');
-      setSendMessage(
-        error instanceof Error
-          ? error.message
-          : 'The send request failed. Please try again.',
-      );
-    }
   }
 
   return (
@@ -228,10 +123,6 @@ export default function App() {
           onDownloadCustom={() => downloadSignage('custom')}
           onDownloadQr={downloadQrCode}
           onDownloadStandard={() => downloadSignage('standard')}
-          onSend={handleSend}
-          sendState={sendState}
-          sendMessage={sendMessage}
-          statusId={statusId}
         />
 
         <PreviewPanel
@@ -242,17 +133,17 @@ export default function App() {
               headingId={customHeadingId}
               mode="custom"
               broadcastName={broadcastName}
-              broadcastId={broadcastId}
               qrPayload={qrPayload}
               qrPlaceholderText={qrPlaceholderText}
+              printSize={printSize}
+              surface="preview"
             />
           }
           standardPreview={
             <SignageCanvas
-              headingId={standardHeadingId}
               mode="standard"
-              broadcastName={broadcastName}
-              broadcastId={broadcastId}
+              printSize={printSize}
+              surface="preview"
             />
           }
         />
@@ -263,21 +154,22 @@ export default function App() {
           ref={customSignRef}
           mode="custom"
           broadcastName={broadcastName}
-          broadcastId={broadcastId}
           qrPayload={qrPayload}
           qrPlaceholderText={qrPlaceholderText}
+          printSize={printSize}
+          surface="export"
         />
         <SignageCanvas
           ref={standardSignRef}
           mode="standard"
-          broadcastName={broadcastName}
-          broadcastId={broadcastId}
+          printSize={printSize}
+          surface="export"
         />
         <QrCodeFigure
           ref={hiddenQrRef}
           payload={qrPayload}
           title="Standalone hearing assistance QR"
-          description="Standalone hearing assistance QR asset used for downloads and email delivery."
+          description="Standalone hearing assistance QR asset used for downloads."
           placeholderText={qrPlaceholderText}
           standalone
         />

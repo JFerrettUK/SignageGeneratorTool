@@ -26,7 +26,7 @@ const QrCodeFigure = forwardRef(function QrCodeFigure(
           />
         ) : (
           <div className="qr-placeholder" data-testid="qr-placeholder">
-            {placeholderText || 'QR appears when the broadcast name and a valid Auracast™ Broadcast ID are set.'}
+            {placeholderText || 'QR appears once name and ID are valid.'}
           </div>
         )}
       </div>

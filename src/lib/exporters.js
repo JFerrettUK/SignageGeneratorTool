@@ -1,6 +1,12 @@
 import { toJpeg } from 'html-to-image';
 import { jsPDF } from 'jspdf';
 
+const PRINT_SIZE_MM = {
+  a5: { width: 148, height: 210 },
+  a4: { width: 210, height: 297 },
+  a3: { width: 297, height: 420 },
+};
+
 function ensureNode(node) {
   if (!node) {
     throw new Error('A signage node is required for export.');
@@ -23,13 +29,8 @@ export function getContainedDimensions(sourceWidth, sourceHeight, maxWidth, maxH
   };
 }
 
-export function getPdfPageSize(sourceWidth, sourceHeight, maxPortraitHeight = 297) {
-  const aspectRatio = sourceWidth / sourceHeight;
-
-  return {
-    width: maxPortraitHeight * aspectRatio,
-    height: maxPortraitHeight,
-  };
+export function getPdfPageSize(printSize = 'a4') {
+  return PRINT_SIZE_MM[printSize] || PRINT_SIZE_MM.a4;
 }
 
 export async function nodeToAssetDataUrl(node) {
@@ -48,13 +49,11 @@ export async function exportNodeAsJpg(node, filename) {
   triggerDownload(dataUrl, filename);
 }
 
-export async function exportNodeAsPdf(node, filename) {
+export async function exportNodeAsPdf(node, filename, printSize = 'a4') {
   ensureNode(node);
 
   const dataUrl = await nodeToAssetDataUrl(node);
-  const sourceWidth = node.scrollWidth || node.offsetWidth;
-  const sourceHeight = node.scrollHeight || node.offsetHeight;
-  const pageSize = getPdfPageSize(sourceWidth, sourceHeight);
+  const pageSize = getPdfPageSize(printSize);
   const pdf = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',

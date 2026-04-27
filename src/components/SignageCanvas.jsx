@@ -33,31 +33,37 @@ function Step({ number, children }) {
 }
 
 const SignageCanvas = forwardRef(function SignageCanvas(
-  { mode, broadcastName, broadcastId, qrPayload, headingId, qrPlaceholderText },
+  {
+    mode,
+    broadcastName = '',
+    qrPayload,
+    headingId,
+    qrPlaceholderText,
+    printSize = 'a4',
+    surface = 'preview',
+  },
   ref,
 ) {
   const trimmedName = broadcastName.trim();
-  const trimmedId = broadcastId.trim();
   const nameValue = trimmedName || 'Broadcast name';
-  const idValue = trimmedId || 'BroadcastID';
   const isCustom = mode === 'custom';
 
   return (
     <article
       ref={ref}
-      className={`signage-canvas signage-reference signage-${mode}`}
-      aria-labelledby={headingId}
+      className={`signage-canvas signage-reference signage-${mode} signage-print-${printSize} signage-surface-${surface}`}
+      aria-label={isCustom ? 'Custom signage' : 'Standard signage'}
       data-testid={`${mode}-signage`}
     >
       <div className="reference-page">
-        <header className="reference-meta">
-          <h3 id={headingId} className="reference-id-line">
-            Broadcast ID: {idValue}
-          </h3>
-          {isCustom ? (
-            <p className="reference-name-line">Broadcast Name: {nameValue}</p>
-          ) : null}
-        </header>
+        {isCustom ? (
+          <header className="reference-meta">
+            <p className="reference-name-line">Broadcast Name:</p>
+            <h3 id={headingId} className="reference-name-line reference-name-line-prominent">
+              {nameValue}
+            </h3>
+          </header>
+        ) : null}
 
         <section className="reference-board">
           <div className="reference-board-top">
@@ -87,7 +93,7 @@ const SignageCanvas = forwardRef(function SignageCanvas(
                     />
                   ) : (
                     <div className="reference-qr-placeholder" data-testid="qr-placeholder">
-                      {qrPlaceholderText || 'QR appears when the broadcast name and a valid Auracast™ Broadcast ID are set.'}
+                      {qrPlaceholderText || 'QR appears once name and ID are valid.'}
                     </div>
                   )}
                 </div>
@@ -131,8 +137,8 @@ const SignageCanvas = forwardRef(function SignageCanvas(
           ) : (
             <>
               <Step number="1">Enable Auracast on your device</Step>
-              <Step number="2">For assistants, open settings and search for broadcasts</Step>
-              <Step number="3">Select the broadcast ID listed above</Step>
+              <Step number="2">Search for hearing assistance broadcasts</Step>
+              <Step number="3">Select the available hearing assistance stream</Step>
             </>
           )}
         </section>

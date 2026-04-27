@@ -17,10 +17,9 @@ describe('getContainedDimensions', () => {
 });
 
 describe('getPdfPageSize', () => {
-  test('returns a page size that matches the signage aspect ratio with no extra page height', () => {
-    const page = getPdfPageSize(255.118, 367.087);
-
-    expect(page.height).toBeCloseTo(297, 4);
-    expect(page.width).toBeCloseTo(206.409, 4);
+  test('returns the exact millimetre dimensions for each supported print size', () => {
+    expect(getPdfPageSize('a5')).toEqual({ width: 148, height: 210 });
+    expect(getPdfPageSize('a4')).toEqual({ width: 210, height: 297 });
+    expect(getPdfPageSize('a3')).toEqual({ width: 297, height: 420 });
   });
 });
