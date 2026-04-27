@@ -113,14 +113,14 @@ const SignageCanvas = forwardRef(function SignageCanvas(
               <p className="reference-board-title">Hearing Assistance Installed</p>
             </div>
           ) : (
-          <div className="reference-board-standard">
+            <div className="reference-board-standard">
               <ReferenceCrop
                 className="reference-hearing-symbol"
                 x={48}
                 y={95}
                 width={151}
                 height={142}
-                renderWidth={332}
+                renderWidth={420}
               />
               <p className="reference-board-title">Hearing Assistance Installed</p>
             </div>
