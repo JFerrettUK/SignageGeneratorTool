@@ -37,7 +37,7 @@ export async function nodeToAssetDataUrl(node) {
   ensureNode(node);
 
   return toJpeg(node, {
-    pixelRatio: 3,
+    pixelRatio: 4,
     quality: 1,
     backgroundColor: '#ffffff',
     cacheBust: true,

@@ -425,17 +425,17 @@ button {
 }
 
 .signage-surface-export.signage-print-a5 {
-  width: 700px;
+  width: 430px;
   max-width: none;
 }
 
 .signage-surface-export.signage-print-a4 {
-  width: 900px;
+  width: 610px;
   max-width: none;
 }
 
 .signage-surface-export.signage-print-a3 {
-  width: 1080px;
+  width: 760px;
   max-width: none;
 }
 
