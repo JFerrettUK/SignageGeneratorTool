@@ -64,6 +64,11 @@ describe('Contacta Signage Generator', () => {
 
     expect(
       screen.getByText(
+        'People using hearing assistance will see this name when connecting on their device. Maximum 16 characters.',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
         'This 6 digit ID is unique to each device and can be found within your installation documents.',
       ),
     ).toBeInTheDocument();

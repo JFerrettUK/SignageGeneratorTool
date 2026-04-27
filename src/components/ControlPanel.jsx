@@ -83,8 +83,8 @@ export default function ControlPanel({
         <Field
           id="broadcastName"
           label="Broadcast Name"
-          helperText="People using hearing assistance will see this name when connecting on their device."
-          placeholder="Main auditorium hearing support"
+          helperText="People using hearing assistance will see this name when connecting on their device. Maximum 16 characters."
+          placeholder="Main Hall"
           maxLength={16}
           value={fieldProps.broadcastName.value}
           onChange={fieldProps.broadcastName.onChange}
