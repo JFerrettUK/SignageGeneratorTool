@@ -10,7 +10,7 @@ function encodeBase64Utf8(value) {
 }
 
 export function normalizeBroadcastId(value) {
-  const normalized = value.trim().replace(/^(0x)/i, '').replace(/[\s:-]/g, '').toUpperCase();
+  const normalized = value.trim().toUpperCase();
 
   return /^[0-9A-F]{6}$/.test(normalized) ? normalized : '';
 }

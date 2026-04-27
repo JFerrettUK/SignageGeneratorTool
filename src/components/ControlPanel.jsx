@@ -4,6 +4,7 @@ function Field({
   helperText,
   placeholder,
   type = 'text',
+  maxLength,
   value,
   onChange,
   onBlur,
@@ -26,6 +27,7 @@ function Field({
         id={id}
         className={`field-input ${error ? 'field-input-error' : ''}`}
         type={type}
+        maxLength={maxLength}
         placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -83,6 +85,7 @@ export default function ControlPanel({
           label="Broadcast Name"
           helperText="People using hearing assistance will see this name when connecting on their device."
           placeholder="Main auditorium hearing support"
+          maxLength={16}
           value={fieldProps.broadcastName.value}
           onChange={fieldProps.broadcastName.onChange}
           onBlur={fieldProps.broadcastName.onBlur}
@@ -92,8 +95,9 @@ export default function ControlPanel({
         <Field
           id="broadcastId"
           label="Broadcast ID"
-          helperText="This reference helps compatible devices find the correct hearing assistance broadcast."
+          helperText="This 6 digit ID is unique to each device and can be found within your installation documents."
           placeholder="DE51E9"
+          maxLength={6}
           value={fieldProps.broadcastId.value}
           onChange={fieldProps.broadcastId.onChange}
           onBlur={fieldProps.broadcastId.onBlur}

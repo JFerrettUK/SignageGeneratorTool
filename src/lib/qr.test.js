@@ -2,8 +2,9 @@ import { getQrPayload, isValidBroadcastId, normalizeBroadcastId } from './qr';
 
 describe('Auracast QR payloads', () => {
   test('normalizes broadcast IDs to uppercase hexadecimal', () => {
-    expect(normalizeBroadcastId('de-51-e9')).toBe('DE51E9');
-    expect(normalizeBroadcastId(' 0x0a1b2c ')).toBe('0A1B2C');
+    expect(normalizeBroadcastId('de51e9')).toBe('DE51E9');
+    expect(normalizeBroadcastId(' 0a1b2c ')).toBe('0A1B2C');
+    expect(normalizeBroadcastId('de-51-e9')).toBe('');
     expect(normalizeBroadcastId('run.co.uk')).toBe('');
   });
 
@@ -17,7 +18,7 @@ describe('Auracast QR payloads', () => {
     expect(
       getQrPayload({
         broadcastName: 'Hockey',
-        broadcastId: 'de-51-e9',
+        broadcastId: 'de51e9',
       }),
     ).toBe('BLUETOOTH:UUID:184F;BN:SG9ja2V5;BI:DE51E9;;');
   });

@@ -42,17 +42,37 @@ describe('Contacta Signage Generator', () => {
 
     await user.type(
       screen.getByLabelText('Broadcast Name'),
-      'Main Hall Hearing Support',
+      'Main Hall',
     );
     await user.type(screen.getByLabelText('Broadcast ID'), 'DE51E9');
 
     const customSign = screen.getAllByTestId('custom-signage')[0];
     expect(within(customSign).getByText('Broadcast Name:')).toBeInTheDocument();
     expect(
-      within(customSign).getByRole('heading', { name: 'Main Hall Hearing Support' }),
+      within(customSign).getByRole('heading', { name: 'Main Hall' }),
     ).toBeInTheDocument();
     expect(screen.queryByText(/Broadcast ID:\s*DE51E9/i)).not.toBeInTheDocument();
     expect(screen.getAllByTestId('qr-code')[0]).toBeInTheDocument();
+  });
+
+  test('limits broadcast name and Broadcast ID input lengths', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const broadcastNameInput = screen.getByLabelText('Broadcast Name');
+    const broadcastIdInput = screen.getByLabelText('Broadcast ID');
+
+    expect(
+      screen.getByText(
+        'This 6 digit ID is unique to each device and can be found within your installation documents.',
+      ),
+    ).toBeInTheDocument();
+
+    await user.type(broadcastNameInput, 'Main Hall Hearing Support');
+    await user.type(broadcastIdInput, 'DE51E9123');
+
+    expect(broadcastNameInput).toHaveValue('Main Hall Hearin');
+    expect(broadcastIdInput).toHaveValue('DE51E9');
   });
 
   test('clears the QR when a required field is removed', async () => {
