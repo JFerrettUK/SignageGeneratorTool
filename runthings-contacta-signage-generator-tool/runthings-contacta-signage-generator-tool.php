@@ -12,6 +12,7 @@ if (!defined('ABSPATH')) {
 }
 
 final class RunThings_Contacta_Signage_Generator_Tool {
+    private const VERSION = '0.1.0';
     private const SHORTCODE = 'contacta_signage_generator_tool';
     private const SCRIPT_HANDLE = 'runthings-contacta-signage-generator-tool';
     private const STYLE_HANDLE = 'runthings-contacta-signage-generator-tool';
@@ -47,7 +48,7 @@ final class RunThings_Contacta_Signage_Generator_Tool {
                     $index === 0 ? self::STYLE_HANDLE : self::STYLE_HANDLE . '-' . $index,
                     $asset_base_url . ltrim($css_file, '/'),
                     array(),
-                    $this->get_asset_version($css_file)
+                    self::VERSION
                 );
             }
         }
@@ -57,7 +58,7 @@ final class RunThings_Contacta_Signage_Generator_Tool {
                 self::SCRIPT_HANDLE,
                 $asset_base_url . ltrim($entry['file'], '/'),
                 array(),
-                $this->get_asset_version($entry['file']),
+                self::VERSION,
                 true
             );
         }
@@ -138,18 +139,6 @@ final class RunThings_Contacta_Signage_Generator_Tool {
         $entry = $this->manifest[self::ENTRY_KEY] ?? null;
 
         return is_array($entry) ? $entry : null;
-    }
-
-    private function get_asset_version(string $relative_path): ?int {
-        $asset_path = plugin_dir_path(__FILE__) . 'assets/' . ltrim($relative_path, '/');
-
-        if (!file_exists($asset_path)) {
-            return null;
-        }
-
-        $modified_time = filemtime($asset_path);
-
-        return $modified_time === false ? null : $modified_time;
     }
 }
 
