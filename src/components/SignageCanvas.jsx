@@ -1,5 +1,6 @@
 import { forwardRef } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
+import auracastVehicleReferenceUrl from '../assets/auracast-vehicle-reference.svg';
 
 const REFERENCE_WIDTH = 255.118;
 const REFERENCE_HEIGHT = 367.087;
@@ -14,7 +15,7 @@ function ReferenceCrop({ x, y, width, height, renderWidth, className }) {
       style={{
         width: `${renderWidth}px`,
         height: `${height * scale}px`,
-        backgroundImage: "url('/auracast-vehicle-reference.svg')",
+        backgroundImage: `url('${auracastVehicleReferenceUrl}')`,
         backgroundRepeat: 'no-repeat',
         backgroundSize: `${REFERENCE_WIDTH * scale}px ${REFERENCE_HEIGHT * scale}px`,
         backgroundPosition: `${-x * scale}px ${-y * scale}px`,

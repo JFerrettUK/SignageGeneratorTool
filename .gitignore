@@ -2,6 +2,7 @@ node_modules/
 dist/
 .vite/
 coverage/
+runthings-contacta-signage-generator-tool/assets/
 
 .env
 .env.*
