@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "build:plugin": "vite build --mode wordpress",
+    "package:plugin": "node scripts/package-plugin.mjs",
+    "build:release": "npm run build:plugin && npm run package:plugin",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -23,6 +25,7 @@
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
     "@vitejs/plugin-react": "^5.0.4",
+    "bestzip": "^3.0.1",
     "jsdom": "^26.1.0",
     "vite": "^7.1.7",
     "vitest": "^3.2.4"
