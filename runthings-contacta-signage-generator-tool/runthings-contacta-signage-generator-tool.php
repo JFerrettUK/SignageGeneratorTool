@@ -3,7 +3,7 @@
  * Plugin Name: Contacta - Signage Generator Tool
  * Description: Embeds the Contacta Signage Generator as a shortcode and WPBakery element.
  * Version: 0.1.0
- * Author: Run Things
+ * Author: James Ferrett, runthingsdev
  * Text Domain: runthings-contacta-signage-generator-tool
  */
 
