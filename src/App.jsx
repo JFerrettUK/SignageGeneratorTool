@@ -100,7 +100,7 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className="contacta-signage-generator-tool app-shell">
       <div className="background-orb background-orb-left" />
       <div className="background-orb background-orb-right" />
 
