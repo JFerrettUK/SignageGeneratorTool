@@ -6,6 +6,9 @@ const PRINT_SIZE_MM = {
   a4: { width: 210, height: 297 },
   a3: { width: 297, height: 420 },
 };
+const EXPORT_FONT_CSS_URL =
+  'https://fonts.googleapis.com/css2?family=Oxygen:wght@400;700&display=swap';
+let cachedExportFontCssPromise;
 
 function ensureNode(node) {
   if (!node) {
@@ -33,6 +36,45 @@ export function getPdfPageSize(printSize = 'a4') {
   return PRINT_SIZE_MM[printSize] || PRINT_SIZE_MM.a4;
 }
 
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onerror = () => reject(new Error('Unable to read font data.'));
+    reader.onloadend = () => resolve(reader.result);
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function buildExplicitFontEmbedCss() {
+  const cssResponse = await fetch(EXPORT_FONT_CSS_URL);
+  const cssText = await cssResponse.text();
+  const fontUrls = [...cssText.matchAll(/url\(([^)]+)\)/g)].map((match) =>
+    match[1].replace(/^["']|["']$/g, ''),
+  );
+
+  let embeddedCss = cssText;
+
+  for (const fontUrl of fontUrls) {
+    const fontResponse = await fetch(fontUrl);
+    const fontDataUrl = await blobToDataUrl(await fontResponse.blob());
+    embeddedCss = embeddedCss.replace(fontUrl, fontDataUrl);
+  }
+
+  return embeddedCss;
+}
+
+async function getExportFontEmbedCss() {
+  if (!cachedExportFontCssPromise) {
+    cachedExportFontCssPromise = buildExplicitFontEmbedCss().catch((error) => {
+      cachedExportFontCssPromise = undefined;
+      throw error;
+    });
+  }
+
+  return cachedExportFontCssPromise;
+}
+
 export async function nodeToAssetDataUrl(node) {
   ensureNode(node);
 
@@ -41,6 +83,7 @@ export async function nodeToAssetDataUrl(node) {
     quality: 1,
     backgroundColor: '#ffffff',
     cacheBust: true,
+    fontEmbedCSS: await getExportFontEmbedCss(),
   });
 }
 
