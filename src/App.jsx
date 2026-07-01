@@ -100,79 +100,81 @@ export default function App() {
   }
 
   return (
-    <div className="contacta-signage-generator-tool app-shell">
+    <div className="contacta-signage-generator-tool">
       <div className="background-orb background-orb-left" />
       <div className="background-orb background-orb-right" />
 
-      <header className="topbar">
-        <div>
-          <h1>Contacta Signage Generator</h1>
+      <div className="app-shell">
+        <header className="topbar">
+          <div>
+            <h1>Contacta Signage Generator</h1>
+          </div>
+          <p className="topbar-copy">
+            Create signage for your Auracast™ hearing assistance systems.
+          </p>
+        </header>
+
+        <main className="main-layout">
+          <ControlPanel
+            fieldProps={fieldProps}
+            touched={touched}
+            validation={validation}
+            exportFormat={exportFormat}
+            onExportFormatChange={setExportFormat}
+            onDownloadCustom={() => downloadSignage('custom')}
+            onDownloadQr={downloadQrCode}
+            onDownloadStandard={() => downloadSignage('standard')}
+          />
+
+          <PreviewPanel
+            previewMode={previewMode}
+            onPreviewModeChange={setPreviewMode}
+            customPreview={
+              <SignageCanvas
+                headingId={customHeadingId}
+                mode="custom"
+                broadcastName={broadcastName}
+                qrPayload={qrPayload}
+                qrPlaceholderText={qrPlaceholderText}
+                printSize={printSize}
+                surface="preview"
+              />
+            }
+            standardPreview={
+              <SignageCanvas
+                mode="standard"
+                printSize={printSize}
+                surface="preview"
+              />
+            }
+          />
+        </main>
+
+        <div className="export-stage" aria-hidden="true">
+          <SignageCanvas
+            ref={customSignRef}
+            mode="custom"
+            broadcastName={broadcastName}
+            qrPayload={qrPayload}
+            qrPlaceholderText={qrPlaceholderText}
+            printSize={printSize}
+            surface="export"
+          />
+          <SignageCanvas
+            ref={standardSignRef}
+            mode="standard"
+            printSize={printSize}
+            surface="export"
+          />
+          <QrCodeFigure
+            ref={hiddenQrRef}
+            payload={qrPayload}
+            title="Standalone hearing assistance QR"
+            description="Standalone hearing assistance QR asset used for downloads."
+            placeholderText={qrPlaceholderText}
+            standalone
+          />
         </div>
-        <p className="topbar-copy">
-          Create signage for your Auracast™ hearing assistance systems.
-        </p>
-      </header>
-
-      <main className="main-layout">
-        <ControlPanel
-          fieldProps={fieldProps}
-          touched={touched}
-          validation={validation}
-          exportFormat={exportFormat}
-          onExportFormatChange={setExportFormat}
-          onDownloadCustom={() => downloadSignage('custom')}
-          onDownloadQr={downloadQrCode}
-          onDownloadStandard={() => downloadSignage('standard')}
-        />
-
-        <PreviewPanel
-          previewMode={previewMode}
-          onPreviewModeChange={setPreviewMode}
-          customPreview={
-            <SignageCanvas
-              headingId={customHeadingId}
-              mode="custom"
-              broadcastName={broadcastName}
-              qrPayload={qrPayload}
-              qrPlaceholderText={qrPlaceholderText}
-              printSize={printSize}
-              surface="preview"
-            />
-          }
-          standardPreview={
-            <SignageCanvas
-              mode="standard"
-              printSize={printSize}
-              surface="preview"
-            />
-          }
-        />
-      </main>
-
-      <div className="export-stage" aria-hidden="true">
-        <SignageCanvas
-          ref={customSignRef}
-          mode="custom"
-          broadcastName={broadcastName}
-          qrPayload={qrPayload}
-          qrPlaceholderText={qrPlaceholderText}
-          printSize={printSize}
-          surface="export"
-        />
-        <SignageCanvas
-          ref={standardSignRef}
-          mode="standard"
-          printSize={printSize}
-          surface="export"
-        />
-        <QrCodeFigure
-          ref={hiddenQrRef}
-          payload={qrPayload}
-          title="Standalone hearing assistance QR"
-          description="Standalone hearing assistance QR asset used for downloads."
-          placeholderText={qrPlaceholderText}
-          standalone
-        />
       </div>
     </div>
   );

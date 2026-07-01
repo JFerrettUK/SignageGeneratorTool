@@ -32,6 +32,9 @@
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  position: relative;
+  width: 100%;
+  padding: 32px 16px 40px;
 }
 
 .contacta-signage-generator-tool button,
@@ -48,11 +51,10 @@
   min-height: 100vh;
 }
 
-.contacta-signage-generator-tool.app-shell {
+.contacta-signage-generator-tool .app-shell {
   position: relative;
-  width: min(1440px, calc(100vw - 32px));
+  width: min(1440px, 100%);
   margin: 0 auto;
-  padding: 32px 0 40px;
 }
 
 .contacta-signage-generator-tool .background-orb {
@@ -657,9 +659,12 @@
 }
 
 @media (max-width: 760px) {
-  .contacta-signage-generator-tool.app-shell {
-    width: min(100vw - 20px, 1440px);
-    padding: 20px 0 28px;
+  .contacta-signage-generator-tool {
+    padding: 20px 10px 28px;
+  }
+
+  .contacta-signage-generator-tool .app-shell {
+    width: 100%;
   }
 
   .contacta-signage-generator-tool .panel {
@@ -743,6 +748,7 @@
 @media print {
   .contacta-signage-generator-tool {
     background: #ffffff;
+    padding: 0;
   }
 
   .contacta-signage-generator-tool .topbar,
@@ -750,7 +756,7 @@
     display: none;
   }
 
-  .contacta-signage-generator-tool.app-shell,
+  .contacta-signage-generator-tool .app-shell,
   .contacta-signage-generator-tool .main-layout {
     width: 100%;
     margin: 0;
