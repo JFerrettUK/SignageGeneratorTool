@@ -105,14 +105,14 @@
 .contacta-signage-generator-tool .signage-hero h3 {
   margin: 0;
   font-family: Oxygen, "Avenir Next", "Segoe UI", Arial, sans-serif;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
 }
 
 .contacta-signage-generator-tool .topbar h1 {
-  font-size: clamp(2.4rem, 3vw, 4.4rem);
+  font-size: 3rem;
   max-width: none;
   line-height: 1.02;
-  text-wrap: nowrap;
+  text-wrap: balance;
 }
 
 .contacta-signage-generator-tool .topbar-copy {
@@ -128,7 +128,7 @@
 .contacta-signage-generator-tool .detail-label,
 .contacta-signage-generator-tool .logo-tag {
   text-transform: uppercase;
-  letter-spacing: 0.15em;
+  letter-spacing: 0;
   font-size: 0.74rem;
 }
 
@@ -160,7 +160,7 @@
 }
 
 .contacta-signage-generator-tool .panel-header h2 {
-  font-size: clamp(1.7rem, 2vw, 2.4rem);
+  font-size: 2rem;
   line-height: 1.08;
 }
 
@@ -299,6 +299,8 @@
   padding: 0.72rem 1rem;
   background: transparent;
   color: #4e6b86;
+  line-height: 1.15;
+  text-align: center;
   transition: background 160ms ease, color 160ms ease, transform 160ms ease;
 }
 
@@ -340,7 +342,7 @@
   border: 0;
   border-radius: 18px;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
 }
 
@@ -401,31 +403,41 @@
   gap: 1rem;
 }
 
+.contacta-signage-generator-tool .panel-preview,
+.contacta-signage-generator-tool .main-layout > * {
+  min-width: 0;
+}
+
 .contacta-signage-generator-tool .preview-stage {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  overflow: hidden;
 }
 
 .contacta-signage-generator-tool .signage-canvas {
-  width: 100%;
+  --preview-sheet-width: 610px;
+  width: min(100%, var(--preview-sheet-width));
   aspect-ratio: 210 / 297;
-  padding: 18px;
+  padding: 2.95082%;
   background: #ffffff;
   color: #12304d;
   border-radius: 0;
   box-shadow: var(--sheet-shadow);
+  overflow: hidden;
+  container-type: inline-size;
 }
 
 .contacta-signage-generator-tool .signage-surface-preview.signage-print-a5 {
-  max-width: 430px;
+  --preview-sheet-width: 430px;
 }
 
 .contacta-signage-generator-tool .signage-surface-preview.signage-print-a4 {
-  max-width: 610px;
+  --preview-sheet-width: 610px;
 }
 
 .contacta-signage-generator-tool .signage-surface-preview.signage-print-a3 {
-  max-width: 760px;
+  --preview-sheet-width: 760px;
 }
 
 .contacta-signage-generator-tool .signage-surface-export.signage-print-a5 {
@@ -445,8 +457,14 @@
 
 .contacta-signage-generator-tool .reference-page {
   display: grid;
-  gap: 0.7rem;
+  gap: 0.7em;
   height: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+
+.contacta-signage-generator-tool .signage-surface-preview .reference-page {
+  font-size: clamp(6px, 2.78746cqw, 16px);
 }
 
 .contacta-signage-generator-tool .signage-custom .reference-page {
@@ -459,9 +477,9 @@
 
 .contacta-signage-generator-tool .reference-meta {
   display: grid;
-  gap: 0.16rem;
+  gap: 0.16em;
   justify-items: center;
-  padding-top: 0.18rem;
+  padding-top: 0.18em;
 }
 
 .contacta-signage-generator-tool .reference-id-line,
@@ -472,29 +490,29 @@
 }
 
 .contacta-signage-generator-tool .reference-id-line {
-  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  font-size: 2.45em;
   font-weight: 700;
   line-height: 1.08;
 }
 
 .contacta-signage-generator-tool .reference-name-line {
-  font-size: 1.06rem;
+  font-size: 1.06em;
   font-weight: 800;
   line-height: 1.2;
 }
 
 .contacta-signage-generator-tool .reference-name-line-prominent {
-  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  font-size: 2.3em;
   line-height: 1.08;
 }
 
 .contacta-signage-generator-tool .reference-board {
   background: #0072ce;
-  padding: 0.85rem 0.9rem 0.65rem;
+  padding: 0.85em 0.9em 0.65em;
   min-height: 0;
   height: 100%;
   display: grid;
-  gap: 0.7rem;
+  gap: 0.7em;
 }
 
 .contacta-signage-generator-tool .reference-board-top {
@@ -512,11 +530,11 @@
   justify-items: center;
   min-height: 0;
   height: 100%;
-  padding-top: 0.35rem;
+  padding-top: 0.35em;
 }
 
 .contacta-signage-generator-tool .reference-hearing-symbol {
-  max-width: min(100%, 420px);
+  max-width: 100%;
   align-self: center;
 }
 
@@ -524,7 +542,7 @@
   margin: 0;
   color: #ffffff;
   text-align: center;
-  font-size: clamp(1.8rem, 2.9vw, 2.8rem);
+  font-size: 2.8em;
   font-weight: 700;
   line-height: 1.08;
 }
@@ -536,13 +554,13 @@
   justify-items: center;
   min-height: 0;
   height: 100%;
-  padding-top: 0.35rem;
+  padding-top: 0.35em;
 }
 
 .contacta-signage-generator-tool .reference-custom-qr-position {
   position: absolute;
-  top: 4rem;
-  left: 0.3rem;
+  top: 4em;
+  left: 0.3em;
   z-index: 2;
 }
 
@@ -551,21 +569,21 @@
   min-height: 100%;
   display: grid;
   place-items: center;
-  padding-top: 0.35rem;
+  padding-top: 0.35em;
 }
 
 .contacta-signage-generator-tool .reference-hearing-symbol-custom {
-  max-width: min(100%, 380px);
+  max-width: 100%;
 }
 
 .contacta-signage-generator-tool .reference-qr-card {
   display: grid;
   place-items: center;
-  width: 6.5rem;
+  width: 6.5em;
   aspect-ratio: 1 / 1;
   min-height: 0;
   background: #ffffff;
-  padding: 0.45rem;
+  padding: 0.45em;
   align-self: start;
   overflow: hidden;
 }
@@ -580,34 +598,34 @@
 .contacta-signage-generator-tool .reference-qr-placeholder {
   color: #496680;
   text-align: center;
-  font-size: clamp(0.58rem, 1.4vw, 0.72rem);
+  font-size: 0.68em;
   line-height: 1.25;
 }
 
 .contacta-signage-generator-tool .reference-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.7rem;
+  gap: 0.7em;
   align-items: start;
-  padding: 0 0.35rem;
+  padding: 0 0.35em;
 }
 
 .contacta-signage-generator-tool .reference-step {
   display: grid;
   justify-items: center;
-  gap: 0.35rem;
+  gap: 0.35em;
   text-align: center;
 }
 
 .contacta-signage-generator-tool .reference-step-number {
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 1.5334em;
+  height: 1.5334em;
   display: grid;
   place-items: center;
   border-radius: 999px;
   background: #0072ce;
   color: #ffffff;
-  font-size: 1.5rem;
+  font-size: 1.5em;
   font-weight: 700;
   line-height: 1;
 }
@@ -615,7 +633,7 @@
 .contacta-signage-generator-tool .reference-step p {
   margin: 0;
   color: #0072ce;
-  font-size: 0.95rem;
+  font-size: 0.95em;
   font-weight: 700;
   line-height: 1.22;
 }
@@ -623,9 +641,9 @@
 .contacta-signage-generator-tool .reference-footer {
   display: grid;
   place-items: center;
-  min-height: 4rem;
+  min-height: 4em;
   background: #0072ce;
-  padding: 0.55rem 1rem;
+  padding: 0.55em 1em;
 }
 
 .contacta-signage-generator-tool .reference-contacta-logo {
@@ -645,6 +663,16 @@
   display: grid;
   gap: 18px;
   pointer-events: none;
+}
+
+@media (min-width: 1121px) {
+  .contacta-signage-generator-tool .topbar h1 {
+    font-size: 4rem;
+  }
+
+  .contacta-signage-generator-tool .panel-header h2 {
+    font-size: 2.25rem;
+  }
 }
 
 @media (max-width: 1120px) {
@@ -672,6 +700,10 @@
     border-radius: 22px;
   }
 
+  .contacta-signage-generator-tool .panel-preview {
+    padding: 14px;
+  }
+
   .contacta-signage-generator-tool .actions-grid {
     grid-template-columns: 1fr;
   }
@@ -680,68 +712,52 @@
     grid-template-columns: 1fr;
   }
 
-  .contacta-signage-generator-tool .signage-canvas {
-    padding: 12px;
-  }
-
-  .contacta-signage-generator-tool .signage-surface-preview.signage-print-a5,
-  .contacta-signage-generator-tool .signage-surface-preview.signage-print-a4,
-  .contacta-signage-generator-tool .signage-surface-preview.signage-print-a3 {
-    max-width: 100%;
-  }
-
   .contacta-signage-generator-tool .topbar h1 {
-    text-wrap: balance;
+    font-size: 2.2rem;
   }
 
-  .contacta-signage-generator-tool .reference-id-line {
-    font-size: 1.45rem;
-  }
-
-  .contacta-signage-generator-tool .reference-board {
-    padding: 0.75rem;
-    min-height: 0;
-  }
-
-  .contacta-signage-generator-tool .reference-board-custom {
-    min-height: 0;
-  }
-
-  .contacta-signage-generator-tool .reference-hearing-symbol-custom {
-    max-width: min(100%, 220px);
-  }
-
-  .contacta-signage-generator-tool .reference-custom-title {
-    font-size: 2rem;
-  }
-
-  .contacta-signage-generator-tool .reference-steps {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
-  }
-
-  .contacta-signage-generator-tool .reference-step {
-    justify-items: start;
-    grid-template-columns: auto 1fr;
-    text-align: left;
-    column-gap: 0.75rem;
-  }
-
-  .contacta-signage-generator-tool .reference-step p {
-    font-size: 0.96rem;
+  .contacta-signage-generator-tool .panel-header h2 {
+    font-size: 1.55rem;
   }
 
   .contacta-signage-generator-tool .segmented-control {
     flex-wrap: wrap;
   }
 
-  .contacta-signage-generator-tool .reference-custom-qr-position {
-    top: 3.6rem;
-    left: 0.2rem;
+  .contacta-signage-generator-tool .panel-header-preview .segmented-control {
+    width: 100%;
   }
 
-  .contacta-signage-generator-tool .reference-custom-main-symbol {
-    padding-top: 0.25rem;
+  .contacta-signage-generator-tool .panel-header-preview .segment {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-right: 0.6rem;
+    padding-left: 0.6rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .contacta-signage-generator-tool .panel-preview {
+    padding: 10px;
+  }
+
+  .contacta-signage-generator-tool .panel-header-preview .segment {
+    font-size: 0.78rem;
+  }
+
+  .contacta-signage-generator-tool .segment {
+    padding: 0.65rem 0.7rem;
+  }
+}
+
+@media (max-width: 399px) {
+  .contacta-signage-generator-tool .panel-header-preview .segmented-control {
+    flex-direction: column;
+    border-radius: 20px;;
+  }
+
+  .contacta-signage-generator-tool .panel-header-preview .segment {
+    width: 100%;
   }
 }
 

@@ -4,21 +4,29 @@ import auracastVehicleReferenceUrl from '../assets/auracast-vehicle-reference.sv
 
 const REFERENCE_WIDTH = 255.118;
 const REFERENCE_HEIGHT = 367.087;
+const DESIGN_PIXEL_RATIO = 16;
+
+function toEm(value) {
+  return `${Number((value / DESIGN_PIXEL_RATIO).toFixed(4))}em`;
+}
 
 function ReferenceCrop({ x, y, width, height, renderWidth, className }) {
   const scale = renderWidth / width;
+  const renderHeight = height * scale;
 
   return (
     <div
       aria-hidden="true"
       className={className}
       style={{
-        width: `${renderWidth}px`,
-        height: `${height * scale}px`,
+        width: toEm(renderWidth),
+        height: toEm(renderHeight),
         backgroundImage: `url('${auracastVehicleReferenceUrl}')`,
         backgroundRepeat: 'no-repeat',
-        backgroundSize: `${REFERENCE_WIDTH * scale}px ${REFERENCE_HEIGHT * scale}px`,
-        backgroundPosition: `${-x * scale}px ${-y * scale}px`,
+        backgroundSize: `${toEm(REFERENCE_WIDTH * scale)} ${toEm(
+          REFERENCE_HEIGHT * scale,
+        )}`,
+        backgroundPosition: `${toEm(-x * scale)} ${toEm(-y * scale)}`,
       }}
     />
   );
