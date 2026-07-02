@@ -67,6 +67,13 @@ For a deployment or client handoff:
 3. Upload that zip in WordPress as a plugin
 4. Use the shortcode or WPBakery element on the target page
 
+## WordPress Development
+
+If you are working on the plugin and want to quickly push the changes live, then you also have the option of doing a build only, and pushing it up via FTP:
+
+1. Run `npm run build:plugin`
+2. Use FTP to sync the `./runthings-contacta-signage-generator-tool/` folder up to `./wp-content/plugins/runthings-contacta-signage-generator-tool`
+
 ## Notes
 
 - The Vite app stays at repo root on purpose
