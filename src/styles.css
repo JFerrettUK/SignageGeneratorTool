@@ -440,6 +440,11 @@
   --preview-sheet-width: 760px;
 }
 
+.contacta-signage-generator-tool .signage-surface-export {
+  padding: 18px;
+  box-shadow: none;
+}
+
 .contacta-signage-generator-tool .signage-surface-export.signage-print-a5 {
   width: 430px;
   max-width: none;
